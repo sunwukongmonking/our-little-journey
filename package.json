@@ -1,0 +1,20 @@
+{
+  "name": "xiaomin-birthday-card",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/unit.test.mjs tests/smoke.test.mjs tests/map-art.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs",
+    "check": "node tools/check-content.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/lxgw-wenkai": "^5.3.1",
+    "d3-geo": "^3.1.2",
+    "leaflet": "1.9.4",
+    "playwright": "^1.66.0",
+    "qrcode": "^1.5.4",
+    "subset-font": "^2.10.0"
+  }
+}

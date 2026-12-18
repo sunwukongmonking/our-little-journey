@@ -1,0 +1,24 @@
+{
+  "tianjin": {
+    "airport": { "x": 0.855, "y": 0.535 },
+    "cauc": { "x": 0.79, "y": 0.625 },
+    "west-station": { "x": 0.165, "y": 0.425 },
+    "tianjin-ifc": { "x": 0.33, "y": 0.56 },
+    "tianjin-eye": { "x": 0.24, "y": 0.485 }
+  },
+  "changsha": {
+    "benluobo": { "x": 0.375, "y": 0.61 },
+    "yunnan": { "x": 0.32, "y": 0.52 }
+  },
+  "chongqing": {
+    "train": { "x": 0.76, "y": 0.205 },
+    "hongyadong": { "x": 0.748, "y": 0.5 },
+    "chaotianmen": { "x": 0.895, "y": 0.515 },
+    "huguang": { "x": 0.895, "y": 0.598 },
+    "hotpot": { "x": 0.742, "y": 0.593 },
+    "riverside": { "x": 0.755, "y": 0.675 },
+    "ume": { "x": 0.89, "y": 0.67 },
+    "cat-cafe": { "x": 0.66, "y": 0.53 },
+    "oceanarium": { "x": 0.13, "y": 0.375 }
+  }
+}

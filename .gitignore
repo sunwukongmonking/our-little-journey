@@ -1,0 +1,8 @@
+node_modules/
+tools/cache/
+素材/
+tests/screenshots/
+.superpowers/
+.secrets/
+site/__preview.html
+*.log
