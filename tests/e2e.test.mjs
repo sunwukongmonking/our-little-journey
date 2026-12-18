@@ -88,7 +88,12 @@ test('城市地图有对应标点，缩放按钮与复位有效', async () => {
     await page.locator('#zoom-reset').click();
     await page.waitForFunction((z) => Math.abs(Number(document.querySelector('#city-map').dataset.zoom) - z) < 0.01, z0);
     await page.locator('#zoom-out').click();
-    await page.waitForFunction((z) => Number(document.querySelector('#city-map').dataset.zoom) < z, z0);
+    await page.waitForTimeout(450);
+    assert.equal(await readZoom(), z0, '整城视图是最小缩放，不能再缩小');
+    await page.locator('#zoom-in').click();
+    await page.waitForFunction((z) => Number(document.querySelector('#city-map').dataset.zoom) > z, z0);
+    await page.locator('#zoom-out').click();
+    await page.waitForFunction((z) => Math.abs(Number(document.querySelector('#city-map').dataset.zoom) - z) < 0.01, z0);
     await page.locator('#zoom-reset').click();
     await page.locator('#back-overview').click();
     await page.locator('#overview').waitFor({ state: 'visible' });
