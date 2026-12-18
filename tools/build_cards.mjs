@@ -27,7 +27,7 @@ const qr = await QRCode.toDataURL(MIRROR, {
 
 // Subset fonts for exactly the text printed on the two faces.
 const chars = [...new Set([...(
-  '碰一碰没打开？扫这里，一样的信和地图。把手机轻轻对准二维码就好。' +
+  '碰一碰没打开？扫一扫。把手机轻轻对准二维码就好。' +
   '小敏，生日快乐！用手机背面轻轻碰一碰这张卡片，有份小惊喜在等你。' +
   '正式站备用站ONE MORE WAY TO OPEN ITHAPPY BIRTHDAY · 2026.12.22' +
   ' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:;!?/+-—…✦' +
@@ -133,7 +133,7 @@ const backHtml = `<!doctype html>
   <span class="star" aria-hidden="true">✦</span>
   <div class="tiny">ONE MORE WAY TO OPEN IT</div>
   <h1>碰一碰没打开？</h1>
-  <p>扫这里，一样的信和地图。</p>
+  <p>扫一扫</p>
   <div class="qr"><img src="${qr}" alt="打开贺卡备用入口的二维码"></div>
   <p>把手机轻轻对准二维码就好</p>
   ${urls}
