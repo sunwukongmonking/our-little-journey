@@ -25,7 +25,7 @@ export function validateTrips(data) {
         if (!nonEmpty(p)) errors.push(`letter.paragraphs[${i}] 不能为空`);
       });
     }
-    for (const key of ['signoff', 'signature', 'date']) {
+    for (const key of ['signature', 'date']) {
       if (!nonEmpty(letter[key])) errors.push(`letter.${key} 不能为空`);
     }
   }
