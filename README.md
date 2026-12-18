@@ -21,7 +21,7 @@
   - `assets/fonts/`：霞鹜文楷 + 马善政毛笔（子集）
 - `tools/`：本地服务器、地图与字体构建、照片压缩、内容检查、二维码、GitHub 部署辅助脚本
 - `tests/`：9 个端到端 Playwright 测试 + 单元 / 冒烟 / 地图规格测试
-- `交付/`：可打印的备用小卡片、二维码、上线与 NFC 说明
+- `交付/`：双面 A7 卡片（`生日贺卡_正面.html/.png` 祝福面 + `备用入口卡片.html/.png` 二维码备用面，底部都有带 https 的两个完整网址）、二维码、上线与 NFC 说明
 - **离线备份：`交付/给小敏的生日贺卡.html`**（约 9.5 MB 的单文件离线版；照片/地图/字体/脚本全部内嵌，双击即可用浏览器打开，断网也能看，可发给对方留存，不怕 GitHub 删库）
 - `docs/`：设计说明、实施计划、[实施记录（取舍与假设）](docs/实施记录.md)
 - `素材/`：你的原始照片与文案（只在本地，不在仓库里）
@@ -45,8 +45,9 @@ node tools/process_photos.py    # 重新压缩 素材/ 里的原图 -> site/asse
 node tools/build_maps.py        # 重建三张城市图 + tools/cache/positions.json
 node tools/build-overview.mjs   # 重建总览 SVG
 node tools/build_fonts.mjs      # 按页面文字重建字体子集（改文案后要重跑）
-node tools/make_qr.mjs "<网址>" # 重新生成二维码与备用小卡片
 node tools/build_offline.mjs    # 重新生成单文件离线版 HTML（改了内容/照片后要重跑）
+node tools/build_cards.mjs      # 重新生成双面卡片的两个 HTML（内嵌字体与二维码）
+node tools/render_cards.mjs     # 用 Chrome 把两面渲染为 PNG（约 384dpi）
 ```
 
 > 改了 `site/data/trips.js` 的文案后，记得重跑 `build_fonts.mjs`（否则新字可能没在字体子集里，会落到系统字体）；改完跑 `check-content.mjs`，提交并 `git push`。
