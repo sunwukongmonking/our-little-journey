@@ -21,6 +21,7 @@
 - `tools/`：本地服务器、地图与字体构建、照片压缩、内容检查、二维码、GitHub 部署辅助脚本
 - `tests/`：9 个端到端 Playwright 测试 + 单元 / 冒烟 / 地图规格测试
 - `交付/`：可打印的备用小卡片、二维码、上线与 NFC 说明
+- **离线备份：`交付/给小敏的生日贺卡.html`**（约 9.5 MB 的单文件离线版；照片/地图/字体/脚本全部内嵌，双击即可用浏览器打开，断网也能看，可发给对方留存，不怕 GitHub 删库）
 - `docs/`：设计说明、实施计划、[实施记录（取舍与假设）](docs/实施记录.md)
 - `素材/`：你的原始照片与文案（只在本地，不在仓库里）
 
@@ -44,6 +45,7 @@ node tools/build_maps.py        # 重建三张城市图 + tools/cache/positions.
 node tools/build-overview.mjs   # 重建总览 SVG
 node tools/build_fonts.mjs      # 按页面文字重建字体子集（改文案后要重跑）
 node tools/make_qr.mjs "<网址>" # 重新生成二维码与备用小卡片
+node tools/build_offline.mjs    # 重新生成单文件离线版 HTML（改了内容/照片后要重跑）
 ```
 
 > 改了 `site/data/trips.js` 的文案后，记得重跑 `build_fonts.mjs`（否则新字可能没在字体子集里，会落到系统字体）；改完跑 `check-content.mjs`，提交并 `git push`。
