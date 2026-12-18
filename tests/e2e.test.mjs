@@ -63,7 +63,7 @@ test('合上信是总览，三枚城市图钉可进入并返回', async () => {
     assert.ok((await page.locator('#overview-count').innerText()).includes('18 个地方'));
     const first = data.cities[0];
     await openCity(page, first.id);
-    assert.equal((await page.locator('#city-title').innerText()).trim(), first.name);
+    assert.equal((await page.locator('#city-title').textContent()).trim(), first.name);
     await page.locator('#back-overview').click();
     await page.locator('#overview').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#city-view').isVisible(), false);
@@ -78,7 +78,7 @@ test('城市地图有对应标点，缩放按钮与复位有效', async () => {
     await closeLetter(page);
     const city = data.cities[1];
     await openCity(page, city.id);
-    assert.equal((await page.locator('#city-title').innerText()).trim(), city.name);
+    assert.equal((await page.locator('#city-title').textContent()).trim(), city.name);
     assert.equal(await page.locator('#city-map .spot-pin').count(), city.spots.length);
     const readZoom = () => page.locator('#city-map').getAttribute('data-zoom').then(Number);
     const z0 = await readZoom();
@@ -98,6 +98,50 @@ test('城市地图有对应标点，缩放按钮与复位有效', async () => {
     await page.locator('#back-overview').click();
     await page.locator('#overview').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#city-view').isVisible(), false);
+  } finally {
+    await context.close();
+  }
+});
+
+test('二级页面顶部可循环切换城市：两侧名字更小更灰，点击后有动画且切换成功', async () => {
+  const { context, page } = await openApp();
+  try {
+    await closeLetter(page);
+    await openCity(page, 'changsha');
+    const track = page.locator('#city-switcher');
+    const center = page.locator('#city-switcher .city-switch.is-center');
+    assert.equal((await center.innerText()).trim(), '长沙');
+    assert.equal(await track.locator('.city-switch').count(), 3);
+    assert.equal(await track.locator('.city-switch.is-side').count(), 2);
+    const sideTexts = (await track.locator('.city-switch.is-side').allInnerTexts()).map((t) => t.trim());
+    assert.deepEqual(sideTexts.sort(), ['天津', '重庆'].sort());
+
+    const styles = await page.evaluate(() => {
+      const c = document.querySelector('#city-switcher .city-switch.is-center');
+      const s = document.querySelector('#city-switcher .city-switch.is-side');
+      return { center: getComputedStyle(c).color, side: getComputedStyle(s).color, cTransform: getComputedStyle(c).transform, sTransform: getComputedStyle(s).transform, transition: getComputedStyle(s).transitionProperty };
+    });
+    assert.notEqual(styles.center, styles.side, '两侧城市颜色应更淡更灰');
+    assert.notEqual(styles.cTransform, styles.sTransform, '两侧城市应缩得更小');
+    assert.ok(styles.transition.includes('color'));
+
+    // 点左边（天津）：它滑到中间；动画结束后依然恰好三个名字
+    await track.locator('.city-switch.is-left').click();
+    await page.waitForFunction(() => document.querySelector('#city-title').textContent === '天津');
+    await page.waitForTimeout(760);
+    assert.equal((await page.locator('#city-switcher .city-switch.is-center').innerText()).trim(), '天津');
+    assert.equal(await page.locator('#city-switcher .city-switch').count(), 3);
+    assert.equal(await page.locator('#city-map .spot-pin').count(), data.cities[0].spots.length);
+    assert.equal((await page.locator('.city-switch.is-left').innerText()).trim(), '重庆');
+    assert.equal((await page.locator('.city-switch.is-right').innerText()).trim(), '长沙');
+
+    // 再点右边（长沙）：又滚回原来的城市，标点也换成长沙的 4 个
+    await page.locator('.city-switch.is-right').click();
+    await page.waitForFunction(() => document.querySelector('#city-title').textContent === '长沙');
+    await page.waitForTimeout(760);
+    assert.equal((await page.locator('#city-switcher .city-switch.is-center').innerText()).trim(), '长沙');
+    assert.equal(await page.locator('#city-switcher .city-switch').count(), 3);
+    assert.equal(await page.locator('#city-map .spot-pin').count(), data.cities[1].spots.length);
   } finally {
     await context.close();
   }
