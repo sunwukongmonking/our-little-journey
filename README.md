@@ -1,19 +1,52 @@
 # 贺卡 · 生日礼物网页
 
-给女朋友的生日贺卡网页：NFC 碰一碰 → 一封短信 → 手绘旅行地图（长沙、重庆、天津）→ 每座城市多个标点 → 照片与当时的话。
+给女朋友的生日贺卡网页：NFC 碰一碰 → 一封短信 → 手绘旅行地图（天津、长沙、重庆）→ 每座城市多个标点 → 照片和当时的话。
 
-## 进度
+## 已上线
 
-- [x] 想法讨论、方向选定（静态只读、手绘矢量地图、总览 + 城市图）
-- [x] 设计说明确认（2026-12-18；生日 12-22，她用安卓）→ 见 [设计说明.md](设计说明.md)
-- [x] 实施计划已写好，待确认 → [实施计划](docs/superpowers/plans/2026-12-18-birthday-card.md)
-- [ ] 开发、内容整理、上线与 NFC 测试
+- **正式网址（写进 NFC）：** https://sunwukongmonking.github.io/our-little-journey/
+- **GitHub 仓库：** https://github.com/sunwukongmonking/our-little-journey （公开；push 到 `main` 自动经 Actions 部署 `site/`）
+- **接下来怎么做（写 NFC、验收、打印备用卡）：** [交付/NFC与上线说明.md](交付/NFC与上线说明.md)
+- **本地预览：** 在项目根目录执行 `node tools/serve.mjs`，打开 http://127.0.0.1:4173
 
-关键日期：2026-12-22 生日；NFC 贴纸 12-19 到货（用户用安卓手机写入）。
+## 这里有什么
 
-## 文件
+- `site/`：成品静态网站（唯一需要部署的目录）
+  - `data/trips.js`：所有文字、城市、标点、照片顺序都在这里
+  - `assets/photos/`：27 张压缩后的 WebP 照片
+  - `assets/maps/`：手绘风格总览 SVG + 三张城市地图 JPG（2400×3200）
+  - `assets/js/`：原生 ES modules；本地 Leaflet 负责拖动 / 缩放
+  - `assets/fonts/`：霞鹜文楷 + 马善政毛笔（子集）
+- `tools/`：本地服务器、地图与字体构建、照片压缩、内容检查、二维码、GitHub 部署辅助脚本
+- `tests/`：9 个端到端 Playwright 测试 + 单元 / 冒烟 / 地图规格测试
+- `交付/`：可打印的备用小卡片、二维码、上线与 NFC 说明
+- `docs/`：设计说明、实施计划、[实施记录（取舍与假设）](docs/实施记录.md)
+- `素材/`：你的原始照片与文案（只在本地，不在仓库里）
 
-- `设计说明.md`：这份礼物要做成什么样、为什么这样做、验收标准
-- `site/`（待建）：成品静态网站
-- `tools/`（待建）：生成地图、压缩图片、生成二维码等的脚本
-- `交付与NFC说明.md`（待写）：写 NFC 贴纸、测试、重新发布的步骤
+## 验收情况（2026-12-18 晚）
+
+- 内容检查：3 座城市、18 个地方、27 张照片，全部通过（`node tools/check-content.mjs`）
+- 单元 / 冒烟 / 地图测试：13 项全部通过
+- Playwright 端到端（本机 Chrome，手机 390×844）：9 项全部通过
+  - 信可合上、重读、Esc；总览三城可进可退；城市地图缩放 / 复位；标点回忆卡翻图、坏图兜底、焦点归位；桌面在右 / 手机在底部；360px 不横向溢出；大字号可滚动；减少动效；运行时不发外站请求
+- 线上：GitHub Actions 部署成功，正式网址 HTML / CSS / JS / 字体 / Leaflet / 照片均返回 200；用共享浏览器实际走通了信→总览→长沙→回忆卡。
+
+## 常用脚本（在项目根目录运行）
+
+```powershell
+node tools/serve.mjs            # 本地预览 http://127.0.0.1:4173
+node tools/check-content.mjs    # 检查文案、照片、尺寸是否齐全
+node tests/unit.test.mjs        # 数据/图集逻辑测试
+node tests/e2e.test.mjs         # Playwright 端到端（需要本机 Chrome）
+node tools/process_photos.py    # 重新压缩 素材/ 里的原图 -> site/assets/photos
+node tools/build_maps.py        # 重建三张城市图 + tools/cache/positions.json
+node tools/build-overview.mjs   # 重建总览 SVG
+node tools/build_fonts.mjs      # 按页面文字重建字体子集（改文案后要重跑）
+node tools/make_qr.mjs "<网址>" # 重新生成二维码与备用小卡片
+```
+
+> 改了 `site/data/trips.js` 的文案后，记得重跑 `build_fonts.mjs`（否则新字可能没在字体子集里，会落到系统字体）；改完跑 `check-content.mjs`，提交并 `git push`。
+
+## 关键日期
+
+2026-12-22 生日；NFC 贴纸 12-19 到货；计划 12-19 上午用安卓手机写入并寄出（天津 → 山东东营）。
