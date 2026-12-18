@@ -4,6 +4,7 @@ import { createLetterDialog } from './letter.js';
 import { renderOverview } from './overview.js';
 import { createCityMap } from './city-map.js';
 import { createMemorySheet } from './sheet.js';
+import { createCitySwitcher } from './city-switcher.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -16,6 +17,7 @@ const els = {
   cityView: $('#city-view'),
   cityTitle: $('#city-title'),
   cityDates: $('#city-dates'),
+  citySwitcher: $('#city-switcher'),
   cityMap: $('#city-map'),
   backOverview: $('#back-overview'),
   zoomIn: $('#zoom-in'),
@@ -27,6 +29,7 @@ const els = {
 let letter = null;
 let cityMap = null;
 let sheet = null;
+let citySwitcher = null;
 let activeCityId = null;
 
 function showOverview() {
@@ -44,9 +47,9 @@ function showOverview() {
   (pin || els.overviewTitle).focus({ preventScroll: true });
 }
 
-function showCity(cityId) {
+function showCity(cityId, { animate = false } = {}) {
   const city = getCity(data, cityId);
-  if (!city || !cityMap) return;
+  if (!city || !cityMap || !citySwitcher) return;
   if (sheet && sheet.isOpen()) sheet.close();
   activeCityId = cityId;
 
@@ -57,13 +60,14 @@ function showCity(cityId) {
   els.cityTitle.textContent = city.name;
   els.cityDates.textContent = city.dateLabel || '';
   els.cityDates.hidden = !city.dateLabel;
+  citySwitcher.setCity(cityId, { animate });
 
   try {
     cityMap.open(city);
   } catch (err) {
     console.error('打开城市地图失败', err);
   }
-  els.cityTitle.focus({ preventScroll: true });
+  if (!animate) citySwitcher.focusCurrent();
 }
 
 function handleSpotSelect({ city, spot, trigger }) {
@@ -93,6 +97,12 @@ function init() {
   sheet = createMemorySheet({
     el: els.sheet,
     onClose: () => { if (cityMap) cityMap.setActiveSpot(null); },
+  });
+
+  citySwitcher = createCitySwitcher({
+    track: els.citySwitcher,
+    data,
+    onSelectCity: (cityId) => showCity(cityId, { animate: true }),
   });
 
   letter = createLetterDialog({
