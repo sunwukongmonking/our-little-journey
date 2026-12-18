@@ -666,21 +666,72 @@ h3 {
 }
 
 .city__heading {
+  width: 100%;
   padding-top: 0;
   text-align: center;
   pointer-events: none;
 }
 
-#city-title {
+.city-switcher {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: clamp(52px, 13.6vw, 64px);
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.city-switch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
   font-family: var(--font-display);
   font-size: clamp(2.05rem, 6.2vw, 2.8rem);
-  line-height: 1.05;
+  font-weight: 400;
+  line-height: 1.08;
   letter-spacing: 0.08em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transition: color 0.45s ease;
+  transform-origin: center;
+  pointer-events: auto;
+}
+
+.city-switch.is-center {
   color: var(--ink);
+  cursor: default;
+}
+
+.city-switch.is-side {
+  color: #b3a492;
+  cursor: pointer;
+}
+
+.city-switch.is-side:hover {
+  color: var(--ink-soft);
+}
+
+.city-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.city-switch.is-center:focus-visible {
+  outline: none;
 }
 
 #city-dates {
-  margin-top: 5px;
+  margin-top: 2px;
   color: var(--ink-soft);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -691,7 +742,6 @@ h3 {
   display: none;
 }
 
-#city-title:focus,
 #overview-title:focus {
   outline: none;
 }
