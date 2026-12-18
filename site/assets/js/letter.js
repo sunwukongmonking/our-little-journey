@@ -60,16 +60,13 @@ export function createLetterDialog({ data, layer, appRoot, onClose }) {
 
   const sign = document.createElement('div');
   sign.className = 'letter-sign';
-  const signoff = document.createElement('p');
-  signoff.className = 'letter-signoff';
-  signoff.textContent = letter.signoff;
   const signature = document.createElement('p');
   signature.className = 'letter-signature';
   signature.textContent = letter.signature;
   const date = document.createElement('p');
   date.className = 'letter-date';
   date.textContent = letter.date;
-  sign.append(signoff, signature, date);
+  sign.append(signature, date);
 
   closeBtn = document.createElement('button');
   closeBtn.id = 'letter-close';
