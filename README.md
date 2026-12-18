@@ -5,6 +5,7 @@
 ## 已上线
 
 - **正式网址（写进 NFC）：** https://sunwukongmonking.github.io/our-little-journey/
+- **备用镜像（二维码指向它）：** https://cheery-clafoutis-424d95.netlify.app/ （Netlify 免费版，Drop 上传 `site/`；站点名是平台随机分配的）
 - **GitHub 仓库：** https://github.com/sunwukongmonking/our-little-journey （公开；push 到 `main` 自动经 Actions 部署 `site/`）
 - **接下来怎么做（写 NFC、验收、打印备用卡）：** [交付/NFC与上线说明.md](交付/NFC与上线说明.md)
 - **本地预览：** 在项目根目录执行 `node tools/serve.mjs`，打开 http://127.0.0.1:4173
